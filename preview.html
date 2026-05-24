@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomo Blocks Preview</title>
+  <style>
+    body {
+      margin: 0;
+      background: #d8d8d0;
+      color: #171717;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: 480px;
+      height: 800px;
+      margin: 24px auto;
+      background: #f7f7f2;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border: 2px solid #171717;
+      overflow: hidden;
+    }
+
+    h1 {
+      height: 42px;
+      margin: 0;
+      text-align: center;
+      font-size: 24px;
+      line-height: 42px;
+      letter-spacing: 0;
+    }
+
+    .trial {
+      height: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .quote {
+      height: 44px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    .page {
+      height: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 30px;
+    }
+
+    button {
+      width: 100%;
+      border: 1px solid #171717;
+      border-radius: 6px;
+      background: #f7f7f2;
+      color: #171717;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: pre-line;
+    }
+
+    .card {
+      height: 96px;
+      margin: 3px 0;
+      text-align: left;
+      padding: 0 18px;
+      line-height: 1.45;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .row button,
+    .primary {
+      height: 54px;
+      margin: 3px 0;
+    }
+
+    .primary {
+      background: #171717;
+      color: #f7f7f2;
+    }
+
+    .timer-mode,
+    .timer,
+    .goal,
+    .plan {
+      text-align: center;
+    }
+
+    .timer-mode {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .timer {
+      font-size: 56px;
+      font-weight: 700;
+    }
+
+    .dial {
+      width: 220px;
+      height: 220px;
+      margin: 2px auto 8px;
+      border-radius: 50%;
+      background: conic-gradient(#171717 0deg 180deg, #f7f7f2 180deg 360deg);
+      box-shadow: inset 0 0 0 60px #f7f7f2, inset 0 0 0 72px #171717;
+    }
+
+    .goal {
+      margin-top: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .plan {
+      margin-top: 2px;
+      color: #5f5f5a;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Projects</h1>
+    <div class="trial">Trial: 14 days left</div>
+    <div class="quote">"Calm is a performance advantage."</div>
+    <div class="page">6 projects | Page 1 of 2</div>
+    <button class="card">Deep Work                 42 days
+7 / 200 pomodoros complete
+Today: 100% | Need 4/day, 28/week</button>
+    <button class="card">Writing                   18 days
+32 / 120 pomodoros complete
+Today: 2/3 | Need 3/day, 21/week</button>
+    <button class="card">Learning                  No date
+14 / 80 pomodoros complete
+Today: 1/2 | Need 2/day, 14/week</button>
+    <div class="row">
+      <button>Previous</button>
+      <button>Next</button>
+    </div>
+    <div class="row">
+      <button class="primary">Add Project</button>
+      <button>Reports</button>
+    </div>
+  </main>
+  <main>
+    <h1>Deep Work</h1>
+    <div class="trial">Trial: 14 days left</div>
+    <div class="timer-mode">Focus</div>
+    <div class="timer" style="font-size:38px">12:14</div>
+    <div class="dial"></div>
+    <div class="plan">About halfway</div>
+    <button class="primary">Pause</button>
+    <div class="row">
+      <button>Stop</button>
+      <button>Reports</button>
+    </div>
+    <div class="goal">7 / 200 pomodoros complete</div>
+    <div class="plan">Today: 100% | Need 4/day, 28/week</div>
+    <div class="row">
+      <button>Settings</button>
+      <button>Home</button>
+    </div>
+  </main>
+</body>
+</html>

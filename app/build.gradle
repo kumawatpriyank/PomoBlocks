@@ -1,0 +1,74 @@
+plugins {
+    id("com.android.application")
+}
+
+def versionPropsFile = rootProject.file("version.properties")
+def versionProps = new Properties()
+versionPropsFile.withInputStream { versionProps.load(it) }
+def appVersionCode = (versionProps.getProperty("VERSION_CODE", "1") as Integer)
+def appVersionName = versionProps.getProperty("VERSION_NAME", "1.0")
+
+android {
+    namespace = "com.priyankkompakt.pomodoro"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.priyankkompakt.pomodoro"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = appVersionCode
+        versionName = appVersionName
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    signingConfigs {
+        debug {
+            storeFile = file("../debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    flavorDimensions += "edition"
+
+    productFlavors {
+        paid {
+            dimension = "edition"
+            buildConfigField "boolean", "TRIAL_BUILD", "false"
+            buildConfigField "int", "TRIAL_DAYS", "0"
+            resValue "string", "app_name", "PomoBlock"
+        }
+        trial {
+            dimension = "edition"
+            applicationIdSuffix = ".trial"
+            versionNameSuffix = "-trial"
+            buildConfigField "boolean", "TRIAL_BUILD", "true"
+            buildConfigField "int", "TRIAL_DAYS", "14"
+            resValue "string", "app_name", "PomoTrial"
+        }
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            def baseVersion = variant.versionName.replace("-trial", "")
+            def edition = variant.flavorName == "trial" ? "_Trial" : ""
+            def buildSuffix = variant.buildType.name == "release" ? "" : "_${variant.buildType.name}"
+            outputFileName = "PomoBlocks${edition}_V_${baseVersion}${buildSuffix}.apk"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+.DS_Store
+
+# Local Android/Gradle state
+.gradle/
+.gradle-user-home/
+local.properties
+
+# Build outputs
+build/
+app/build/
+
+# IDE state
+.idea/
+
+# Generated captures/logs
+*.log

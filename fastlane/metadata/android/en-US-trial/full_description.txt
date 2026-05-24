@@ -1,0 +1,18 @@
+Pomo Blocks Trial is a 14-day trial of the calm, lightweight pomodoro-style project timer for Mudita Kompakt and other minimalist Android devices.
+
+It is designed for E Ink readability, low distraction, and degoogled Android setups. The app uses a large monochrome timer, simple controls, and project-based tracking so you can see where your focus time actually went.
+
+The trial starts on first launch and lasts 14 days. After the trial ends, the trial app locks and can no longer be used. Your timer history remains local on your device.
+
+No accounts. No ads. No analytics. No internet permission. No Google Play Services dependency.
+
+Features:
+- Create separate projects
+- Set focus, short break, and long break minutes per project
+- Choose when long breaks appear
+- Tune the screen refresh interval for E Ink
+- Low-motion circular progress fill
+- Daily, weekly, monthly, and yearly summaries
+- Project-level pomodoro and work-time totals
+- High-contrast monochrome interface
+- Designed for Mudita Kompakt users
